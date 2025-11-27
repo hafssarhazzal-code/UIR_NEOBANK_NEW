@@ -1,0 +1,226 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Inscription - UIR Neobank{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-user-plus me-2"></i>Créer votre compte UIR Neobank</h4>
+            </div>
+            <div class="card-body">
+                <!-- Étape 1: Upload CIN -->
+                <div id="step1">
+                    <h5 class="text-primary mb-4">Étape 1: Vérification d'identité</h5>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Pour votre sécurité, nous devons vérifier votre identité. 
+                        Veuillez uploader une photo de votre CIN marocaine.
+                    </div>
+                    
+                    <form id="cinUploadForm" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="document_type" class="form-label">Type de document</label>
+                            <select class="form-select" id="document_type" name="document_type">
+                                <option value="cin">Carte Nationale d'Identité (CIN)</option>
+                                <option value="passeport">Passeport</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="document_image" class="form-label">Photo du document</label>
+                            <input type="file" class="form-control" id="document_image" name="document_image" 
+                                   accept="image/*" required>
+                            <div class="form-text">
+                                Formats acceptés: JPG, PNG. Taille maximale: 5MB
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary" id="btnUpload">
+                                <i class="fas fa-upload me-2"></i>Vérifier le document
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div id="uploadResult" class="mt-4" style="display: none;">
+                        <!-- Les résultats de l'extraction OCR apparaîtront ici -->
+                    </div>
+                </div>
+                
+                <!-- Étape 2: Formulaire d'inscription -->
+                <div id="step2" style="display: none;">
+                    <h5 class="text-primary mb-4">Étape 2: Informations personnelles</h5>
+                    
+                    <form method="post" id="registrationForm">
+                        {% csrf_token %}
+                        
+                        <!-- Champs auto-remplis par OCR -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="cin_number" class="form-label">Numéro CIN*</label>
+                                <input type="text" class="form-control" id="cin_number" name="cin_number" required readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="date_naissance" class="form-label">Date de naissance*</label>
+                                <input type="date" class="form-control" id="date_naissance" name="date_naissance" required readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="first_name" class="form-label">Prénom*</label>
+                                <input type="text" class="form-control" id="first_name" name="first_name" required readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="last_name" class="form-label">Nom*</label>
+                                <input type="text" class="form-control" id="last_name" name="last_name" required readonly>
+                            </div>
+                        </div>
+                        
+                        <!-- Autres champs -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="username" class="form-label">Nom d'utilisateur*</label>
+                                <input type="text" class="form-control" id="username" name="username" required>
+                                <div class="form-text">Choisissez un nom d'utilisateur unique</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Email*</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="telephone" class="form-label">Téléphone*</label>
+                                <input type="tel" class="form-control" id="telephone" name="telephone" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="code_postal" class="form-label">Code Postal*</label>
+                                <input type="text" class="form-control" id="code_postal" name="code_postal" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="adresse" class="form-label">Adresse*</label>
+                            <textarea class="form-control" id="adresse" name="adresse" rows="3" required></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="ville" class="form-label">Ville*</label>
+                            <input type="text" class="form-control" id="ville" name="ville" required>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="password1" class="form-label">Mot de passe*</label>
+                                <input type="password" class="form-control" id="password1" name="password1" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="password2" class="form-label">Confirmation*</label>
+                                <input type="password" class="form-control" id="password2" name="password2" required>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-between">
+                            <button type="button" class="btn btn-secondary" onclick="showStep(1)">
+                                <i class="fas fa-arrow-left me-2"></i>Retour
+                            </button>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-check me-2"></i>Créer mon compte
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function showStep(step) {
+    if (step === 1) {
+        $('#step1').show();
+        $('#step2').hide();
+    } else {
+        $('#step1').hide();
+        $('#step2').show();
+    }
+}
+
+$(document).ready(function() {
+    // Gestion de l'upload CIN
+    $('#cinUploadForm').on('submit', function(e) {
+        e.preventDefault();
+        
+        var formData = new FormData(this);
+        var btn = $('#btnUpload');
+        
+        btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i>Traitement...');
+        
+        $.ajax({
+            url: '{% url "upload_document" %}',
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function(response) {
+                if (response.success) {
+                    // Remplir automatiquement les champs
+                    $('#cin_number').val(response.data.cin_number);
+                    $('#date_naissance').val(response.data.date_naissance);
+                    $('#first_name').val(response.data.prenom);
+                    $('#last_name').val(response.data.nom);
+                    
+                    // Afficher les résultats
+                    var resultHtml = `
+                        <div class="alert alert-success">
+                            <h6><i class="fas fa-check-circle me-2"></i>Document vérifié avec succès</h6>
+                            <p><strong>CIN:</strong> ${response.data.cin_number}</p>
+                            <p><strong>Nom:</strong> ${response.data.nom} ${response.data.prenom}</p>
+                            <p><strong>Date de naissance:</strong> ${response.data.date_naissance}</p>
+                        </div>
+                        <div class="text-center">
+                            <button type="button" class="btn btn-primary" onclick="showStep(2)">
+                                <i class="fas fa-arrow-right me-2"></i>Continuer vers l'inscription
+                            </button>
+                        </div>
+                    `;
+                    $('#uploadResult').html(resultHtml).show();
+                } else {
+                    $('#uploadResult').html(`
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            Erreur: ${response.error}
+                        </div>
+                    `).show();
+                }
+            },
+            error: function() {
+                $('#uploadResult').html(`
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Erreur lors du traitement du document
+                    </div>
+                `).show();
+            },
+            complete: function() {
+                btn.prop('disabled', false).html('<i class="fas fa-upload me-2"></i>Vérifier le document');
+            }
+        });
+    });
+    
+    // Gestion du formulaire d'inscription
+    $('#registrationForm').on('submit', function(e) {
+        var btn = $(this).find('button[type="submit"]');
+        btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i>Création...');
+    });
+});
+</script>
+{% endblock %}

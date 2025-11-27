@@ -1,0 +1,212 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Paramètres - UIR Neobank{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="list-group">
+            <a href="#notifications" class="list-group-item list-group-item-action active" data-bs-toggle="list">
+                <i class="fas fa-bell me-2"></i>Notifications
+            </a>
+            <a href="#securite" class="list-group-item list-group-item-action" data-bs-toggle="list">
+                <i class="fas fa-shield-alt me-2"></i>Sécurité
+            </a>
+            <a href="#confidentialite" class="list-group-item list-group-item-action" data-bs-toggle="list">
+                <i class="fas fa-lock me-2"></i>Confidentialité
+            </a>
+            <a href="#preferences" class="list-group-item list-group-item-action" data-bs-toggle="list">
+                <i class="fas fa-cog me-2"></i>Préférences
+            </a>
+        </div>
+    </div>
+    
+    <div class="col-md-9">
+        <div class="tab-content">
+            <!-- Notifications -->
+            <div class="tab-pane fade show active" id="notifications">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0"><i class="fas fa-bell me-2"></i>Paramètres de Notification</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="notif_email" checked>
+                            <label class="form-check-label" for="notif_email">
+                                Notifications par email
+                            </label>
+                        </div>
+                        
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="notif_sms" checked>
+                            <label class="form-check-label" for="notif_sms">
+                                Notifications par SMS
+                            </label>
+                        </div>
+                        
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="notif_virements" checked>
+                            <label class="form-check-label" for="notif_virements">
+                                Alertes de virements
+                            </label>
+                        </div>
+                        
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="notif_connexion">
+                            <label class="form-check-label" for="notif_connexion">
+                                Alertes de connexion
+                            </label>
+                        </div>
+                        
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="notif_promo" checked>
+                            <label class="form-check-label" for="notif_promo">
+                                Offres promotionnelles
+                            </label>
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <button class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Enregistrer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sécurité -->
+            <div class="tab-pane fade" id="securite">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0"><i class="fas fa-shield-alt me-2"></i>Paramètres de Sécurité</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Ces paramètres vous aident à sécuriser votre compte.
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h6>Authentification à deux facteurs</h6>
+                            <p class="text-muted small">
+                                Ajoutez une couche de sécurité supplémentaire à votre compte.
+                            </p>
+                            <button class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-mobile-alt me-2"></i>Activer 2FA
+                            </button>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h6>Changer le mot de passe</h6>
+                            <p class="text-muted small">
+                                Mettez à jour votre mot de passe régulièrement.
+                            </p>
+                            <button class="btn btn-outline-warning btn-sm">
+                                <i class="fas fa-key me-2"></i>Changer le mot de passe
+                            </button>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h6>Sessions actives</h6>
+                            <p class="text-muted small">
+                                Gérer les appareils connectés à votre compte.
+                            </p>
+                            <button class="btn btn-outline-info btn-sm">
+                                <i class="fas fa-desktop me-2"></i>Voir les sessions
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Confidentialité -->
+            <div class="tab-pane fade" id="confidentialite">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0"><i class="fas fa-lock me-2"></i>Confidentialité des Données</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="privacy_data" checked>
+                            <label class="form-check-label" for="privacy_data">
+                                Partager les données d'usage pour améliorer le service
+                            </label>
+                        </div>
+                        
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="privacy_marketing">
+                            <label class="form-check-label" for="privacy_marketing">
+                                Recevoir des offres marketing de partenaires
+                            </label>
+                        </div>
+                        
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="privacy_analytics" checked>
+                            <label class="form-check-label" for="privacy_analytics">
+                                Analytics et statistiques d'usage
+                            </label>
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <button class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Enregistrer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Préférences -->
+            <div class="tab-pane fade" id="preferences">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0"><i class="fas fa-cog me-2"></i>Préférences Générales</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="langue" class="form-label">Langue</label>
+                            <select class="form-select" id="langue">
+                                <option value="fr" selected>Français</option>
+                                <option value="ar">العربية</option>
+                                <option value="en">English</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="devise" class="form-label">Devise par défaut</label>
+                            <select class="form-select" id="devise">
+                                <option value="MAD" selected>MAD - Dirham Marocain</option>
+                                <option value="EUR">EUR - Euro</option>
+                                <option value="USD">USD - Dollar US</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="timezone" class="form-label">Fuseau horaire</label>
+                            <select class="form-select" id="timezone">
+                                <option value="Africa/Casablanca" selected>Casablanca (UTC+1)</option>
+                                <option value="Europe/Paris">Paris (UTC+1)</option>
+                                <option value="UTC">UTC</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="pref_animations" checked>
+                            <label class="form-check-label" for="pref_animations">
+                                Animations et effets visuels
+                            </label>
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <button class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Enregistrer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

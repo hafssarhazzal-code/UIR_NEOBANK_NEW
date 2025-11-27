@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Test OCR - UIR Neobank{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-cog me-2"></i>Test OCR - Extraction CIN</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="document_type" class="form-label">Type de document</label>
+                        <select class="form-select" id="document_type" name="document_type">
+                            <option value="cin">Carte Nationale d'Identité</option>
+                            <option value="passeport">Passeport</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="test_image" class="form-label">Image à tester</label>
+                        <input type="file" class="form-control" id="test_image" name="test_image" 
+                               accept="image/*" required>
+                        <div class="form-text">
+                            Uploader une image de CIN ou passeport pour tester l'extraction OCR
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-play me-2"></i>Tester l'extraction
+                        </button>
+                    </div>
+                </form>
+                
+                {% if result %}
+                <hr class="my-4">
+                
+                <h6>Résultats de l'extraction:</h6>
+                
+                {% if result.error %}
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Erreur: {{ result.error }}
+                </div>
+                {% else %}
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Données extraites</h6>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Numéro CIN:</strong> {{ result.cin_number|default:"Non trouvé" }}</p>
+                                <p><strong>Prénom:</strong> {{ result.prenom|default:"Non trouvé" }}</p>
+                                <p><strong>Nom:</strong> {{ result.nom|default:"Non trouvé" }}</p>
+                                <p><strong>Date de naissance:</strong> {{ result.date_naissance|default:"Non trouvé" }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        {% if result.face_photo %}
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Photo extraite</h6>
+                            </div>
+                            <div class="card-body text-center">
+                                <img src="{{ result.face_photo }}" alt="Photo extraite" class="img-fluid" style="max-height: 200px;">
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                {% if result.raw_text %}
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h6 class="mb-0">Texte OCR brut</h6>
+                    </div>
+                    <div class="card-body">
+                        <pre class="small text-muted" style="max-height: 200px; overflow-y: auto;">{{ result.raw_text }}</pre>
+                    </div>
+                </div>
+                {% endif %}
+                {% endif %}
+                {% endif %}
+                
+                {% if error %}
+                <div class="alert alert-danger mt-3">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    {{ error }}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

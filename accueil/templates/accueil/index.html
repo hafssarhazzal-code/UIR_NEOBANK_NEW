@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}UIR Neobank - Accueil{% endblock %}
+
+{% block content %}
+<div class="row align-items-center min-vh-80">
+    <div class="col-md-6">
+        <h1 class="display-4 fw-bold text-primary">
+            Bienvenue sur <span class="text-dark">UIR Neobank</span>
+        </h1>
+        <p class="lead mb-4">
+            La première banque digitale marocaine innovante. 
+            Gérez vos finances simplement et en toute sécurité.
+        </p>
+        
+        {% if not user.is_authenticated %}
+        <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+            <a href="{% url 'inscription' %}" class="btn btn-primary btn-lg px-4 me-md-2">
+                <i class="fas fa-user-plus me-2"></i>Créer un compte
+            </a>
+            <button type="button" class="btn btn-outline-secondary btn-lg px-4" data-bs-toggle="modal" data-bs-target="#loginModal">
+                <i class="fas fa-sign-in-alt me-2"></i>Se connecter
+            </button>
+        </div>
+        {% else %}
+        <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+            <a href="{% url 'dashboard' %}" class="btn btn-primary btn-lg px-4">
+                <i class="fas fa-tachometer-alt me-2"></i>Tableau de bord
+            </a>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="col-md-6">
+        <img src="/static/accueil/images/hero-bank.png" alt="UIR Neobank" class="img-fluid" 
+             onerror="this.src='https://via.placeholder.com/600x400/007bff/ffffff?text=UIR+Neobank'">
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="row mt-5 pt-5">
+    <div class="col-12 text-center mb-5">
+        <h2 class="fw-bold">Nos Services</h2>
+        <p class="text-muted">Découvrez toutes les fonctionnalités de votre banque digitale</p>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-money-bill-transfer fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Virements Instantanés</h5>
+                <p class="card-text">Effectuez des virements 24h/24 vers n'importe quelle banque marocaine.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-credit-card fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Cartes Sécurisées</h5>
+                <p class="card-text">Cartes Visa et MasterCard avec technologie de sécurité avancée.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-robot fa-3x text-info mb-3"></i>
+                <h5 class="card-title">Assistant Intelligent</h5>
+                <p class="card-text">Notre chatbot vous assiste pour toutes vos questions bancaires.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Login Modal -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Connexion à UIR Neobank</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form method="post" action="{% url 'index' %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Nom d'utilisateur</label>
+                        <input type="text" class="form-control" id="username" name="username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Mot de passe</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt me-2"></i>Se connecter
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if not user.is_authenticated %}
+<script>
+// Afficher automatiquement le modal de connexion si erreur
+$(document).ready(function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('login') === 'required') {
+        $('#loginModal').modal('show');
+    }
+});
+</script>
+{% endif %}
+{% endblock %}

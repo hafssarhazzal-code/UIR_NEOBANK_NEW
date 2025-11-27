@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Virements - UIR Neobank{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-money-bill-transfer me-2"></i>Effectuer un Virement</h5>
+            </div>
+            <div class="card-body">
+                {% if compte %}
+                <form id="virementForm" method="post">
+                    {% csrf_token %}
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Compte source</label>
+                            <input type="text" class="form-control" value="{{ compte.numero_compte }} - {{ compte.solde }} MAD" readonly>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="compte_destinataire" class="form-label">Compte destinataire*</label>
+                            <input type="text" class="form-control" id="compte_destinataire" name="compte_destinataire" 
+                                   placeholder="Entrez le numéro de compte" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="montant" class="form-label">Montant (MAD)*</label>
+                        <input type="number" class="form-control" id="montant" name="montant" 
+                               step="0.01" min="0.01" max="{{ compte.solde }}" required>
+                        <div class="form-text">Solde disponible: {{ compte.solde }} MAD</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description (optionnelle)</label>
+                        <textarea class="form-control" id="description" name="description" rows="3" 
+                                  placeholder="Motif du virement..."></textarea>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-paper-plane me-2"></i>Effectuer le virement
+                        </button>
+                    </div>
+                </form>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-exclamation-circle fa-3x text-warning mb-3"></i>
+                    <h5>Aucun compte actif</h5>
+                    <p class="text-muted">Vous ne pouvez pas effectuer de virement sans compte actif.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <!-- Bénéficiaires fréquents -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-users me-2"></i>Bénéficiaires</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Mohamed Ali</h6>
+                            <small>00123456789</small>
+                        </div>
+                        <p class="mb-1">Virement familial</p>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">SARL Technologie</h6>
+                            <small>00987654321</small>
+                        </div>
+                        <p class="mb-1">Paiement facture</p>
+                    </a>
+                </div>
+                
+                <div class="d-grid mt-3">
+                    <button class="btn btn-outline-primary">
+                        <i class="fas fa-plus me-2"></i>Ajouter un bénéficiaire
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Informations virements -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Informations</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h6><i class="fas fa-clock me-2"></i>Délais de traitement</h6>
+                    <p class="small mb-0">Virements internes: Immédiats<br>Virements externes: 24-48h</p>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <h6><i class="fas fa-exclamation-triangle me-2"></i>Frais appliqués</h6>
+                    <p class="small mb-0">Virements internes: Gratuits<br>Virements externes: 10 MAD</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    $('#virementForm').on('submit', function(e) {
+        e.preventDefault();
+        
+        var formData = $(this).serialize();
+        var btn = $(this).find('button[type="submit"]');
+        
+        btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i>Traitement...');
+        
+        $.ajax({
+            url: '{% url "virements" %}',
+            type: 'POST',
+            data: formData,
+            success: function(response) {
+                if (response.success) {
+                    alert('Virement effectué avec succès!');
+                    $('#virementForm')[0].reset();
+                } else {
+                    alert('Erreur: ' + response.error);
+                }
+            },
+            error: function() {
+                alert('Erreur lors du virement');
+            },
+            complete: function() {
+                btn.prop('disabled', false).html('<i class="fas fa-paper-plane me-2"></i>Effectuer le virement');
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

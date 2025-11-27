@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Cartes Bancaires - UIR Neobank{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-credit-card me-2"></i>Vos Cartes Bancaires</h5>
+                <button class="btn btn-primary btn-sm">
+                    <i class="fas fa-plus me-2"></i>Demander une carte
+                </button>
+            </div>
+            <div class="card-body">
+                {% if cartes %}
+                <div class="row">
+                    {% for carte in cartes %}
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card {% if carte.type_carte == 'visa' %}bg-primary{% else %}bg-dark{% endif %} text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <h6 class="card-title mb-0">{{ carte.get_type_carte_display }}</h6>
+                                    <span class="badge {% if carte.active %}bg-success{% else %}bg-secondary{% endif %}">
+                                        {{ carte.get_statut_display }}
+                                    </span>
+                                </div>
+                                
+                                <p class="card-text mb-2">
+                                    <small>Numéro de carte</small><br>
+                                    **** **** **** {{ carte.numero_carte|slice:"-4:" }}
+                                </p>
+                                
+                                <div class="row">
+                                    <div class="col-6">
+                                        <small>Date d'expiration</small><br>
+                                        {{ carte.date_expiration|date:"m/Y" }}
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <small>CVV</small><br>
+                                        ***
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-3 d-flex justify-content-between">
+                                    <button class="btn btn-outline-light btn-sm">
+                                        <i class="fas fa-eye me-1"></i>Détails
+                                    </button>
+                                    <button class="btn btn-outline-light btn-sm">
+                                        <i class="fas fa-ban me-1"></i>Bloquer
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-credit-card fa-3x text-muted mb-3"></i>
+                    <h5>Aucune carte active</h5>
+                    <p class="text-muted">Vous n'avez pas encore de carte bancaire associée à votre compte.</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>Demander une carte
+                    </button>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Historique des transactions de carte -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-history me-2"></i>Dernières Opérations Carte</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Carte</th>
+                                <th>Montant</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>15/12/2024</td>
+                                <td>Amazon MAROC</td>
+                                <td>Visa **** 5678</td>
+                                <td class="text-danger">-450.00 MAD</td>
+                                <td><span class="badge bg-success">Accepté</span></td>
+                            </tr>
+                            <tr>
+                                <td>14/12/2024</td>
+                                <td>Station essence Shell</td>
+                                <td>Visa **** 5678</td>
+                                <td class="text-danger">-280.00 MAD</td>
+                                <td><span class="badge bg-success">Accepté</span></td>
+                            </tr>
+                            <tr>
+                                <td>13/12/2024</td>
+                                <td>Retrait DAB</td>
+                                <td>Visa **** 5678</td>
+                                <td class="text-danger">-1000.00 MAD</td>
+                                <td><span class="badge bg-success">Accepté</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
